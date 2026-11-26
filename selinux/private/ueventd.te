@@ -3,3 +3,4 @@ allow ueventd firmware_exynos:file r_file_perms;
 allow ueventd radio_device:dir relabelto;
 allow ueventd radio_device:file relabelto;
 allow ueventd radio_device:lnk_file relabelto;
+allow ueventd self:capability sys_resource;

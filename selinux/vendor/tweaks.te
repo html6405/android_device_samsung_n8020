@@ -1,5 +1,5 @@
-type tweaks, domain;
-type tweaks_exec, exec_type, file_type;
+type cpusets, domain;
+type cpusets_exec, exec_type, file_type;
 
-init_daemon_domain(tweaks);
+init_daemon_domain(cpusets);
 

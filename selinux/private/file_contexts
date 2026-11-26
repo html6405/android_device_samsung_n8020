@@ -1,6 +1,5 @@
 # MMC
-/sys/devices/platform/dw_mmc/mmc_host/mmc[0-9]/mmc[0-9]:[0-9]+/block/mmcblk[0](/.*)?  u:object_r:sysfs_mmc:s0
-/sys/devices/platform/s3c-sdhci.[0-9]/mmc_host/mmc[0-9]:/mmc[0]-9:[0-9]+/block/mmcblk[0-9](/.*)? u:object_r:sysfs_mmc:s0
 
 # CPU
-/sys/devices/system/cpu(/.*)?                                                         u:object_r:sysfs_cpuinfo:s0
+/(system_ext|system/system_ext)/bin/n8020-modem-observer u:object_r:n8020_modem_observer_exec:s0
+/(system/)?system_ext/bin/sec_keyboard(_kill\.sh)? u:object_r:n8020_sec_keyboard_exec:s0
