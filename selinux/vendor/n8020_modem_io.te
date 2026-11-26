@@ -1,0 +1,19 @@
+# Legacy call audio uses a private QMUX endpoint.
+type n8020_qmux_audio_socket, file_type;
+allow qmuxd n8020_qmux_audio_socket:dir rw_dir_perms;
+allow qmuxd n8020_qmux_audio_socket:sock_file create_file_perms;
+allow hal_audio_default n8020_qmux_audio_socket:dir rw_dir_perms;
+allow hal_audio_default n8020_qmux_audio_socket:sock_file create_file_perms;
+allow hal_audio_default qmuxd:unix_stream_socket connectto;
+allow hal_audio_default self:socket create;
+
+# Restrict the RIL alarm ioctl to this device node and the observed command.
+type n8020_alarm_device, dev_type;
+allow rild n8020_alarm_device:chr_file { getattr open read write ioctl };
+allowxperm rild n8020_alarm_device:chr_file ioctl 0x6134;
+
+# Only the two TelephonyProvider bind targets live under this type.
+type n8020_apn_mount_dir, file_type, data_file_type;
+allow init n8020_apn_mount_dir:dir create_dir_perms;
+allow init n8020_apn_mount_dir:dir mounton;
+allow rild n8020_apn_mount_dir:dir { getattr search };

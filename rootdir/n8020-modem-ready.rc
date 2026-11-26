@@ -1,0 +1,26 @@
+# Prepare the mounted modem staging partition before the core services start.
+on post-fs-data
+    # QCKS drops privileges before preparing EFS payloads. Use the real nodes.
+    chown system radio /dev/block/mmcblk0p5
+    chmod 0660 /dev/block/mmcblk0p5
+    chown system radio /dev/block/mmcblk0p6
+    chmod 0660 /dev/block/mmcblk0p6
+    restorecon --force /tombstones
+    mkdir /tombstones/qcks 0770 system radio
+    mkdir /tombstones/qcks/modem-dump 0770 system radio
+    restorecon_recursive --force /tombstones/qcks
+
+# TelephonyProvider stores APNs in device-encrypted storage. Expose only its
+# database and preference directories to the legacy vendor RIL.
+on property:sys.boot_completed=1
+    mkdir /data/vendor/n8020-apn 0750 radio radio
+    mkdir /data/vendor/n8020-apn/databases 0750 radio radio
+    mkdir /data/vendor/n8020-apn/shared_prefs 0750 radio radio
+    mount none /data/user_de/0/com.android.providers.telephony/databases /data/vendor/n8020-apn/databases bind wait
+    mount none /data/user_de/0/com.android.providers.telephony/shared_prefs /data/vendor/n8020-apn/shared_prefs bind wait
+
+on property:sys.boot_completed=1 && property:sys.n8020.modem.transport_ready=true
+    start vendor.ril-daemon
+
+on property:sys.n8020.modem.transport_ready=false
+    stop vendor.ril-daemon
