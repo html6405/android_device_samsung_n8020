@@ -29,7 +29,7 @@ BOARD_PROVIDES_LIBRIL := true
 BOARD_MODEM_TYPE := mdm9x35
 
 # Kernel
-TARGET_KERNEL_CONFIG := lineageos_i925_defconfig
+TARGET_KERNEL_CONFIG := lineageos_n8020_defconfig
 
 # Filesystem
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
@@ -50,4 +50,7 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/n8020/selinux/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/n8020/selinux/private
 
 # assert
-TARGET_OTA_ASSERT_DEVICE := m0,p4notelte,n8020,GT-N8020,SCH-I925,i925,p4noteltevzw
+TARGET_OTA_ASSERT_DEVICE := p4notelte,n8020,GT-N8020
+
+# GT-N8020 has a different eMMC partition map from other N80xx devices.
+BOARD_SEPOLICY_M4DEFS += target_exynos4_partition_layout=n8020
