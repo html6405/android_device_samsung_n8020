@@ -1,0 +1,10 @@
+get_prop(rild, n8020_modem_ready_prop)
+# Allow the ready-check wrapper to execute the radio in the same domain.
+allow rild rild_exec:file execute_no_trans;
+allow rild sysfs:dir { getattr search };
+allow rild sysfs:lnk_file { getattr read };
+allow rild sysfs:file { getattr open read };
+allow rild socket_device:dir search;
+allow rild socket_device:sock_file getattr;
+
+allow { rild init } sysfs_net:dir { getattr search };

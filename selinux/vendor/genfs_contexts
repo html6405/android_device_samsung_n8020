@@ -1,0 +1,2 @@
+genfscon sysfs /devices/virtual/hsicctl u:object_r:n8020_sysfs_hsicctl:s0
+genfscon sysfs /devices/virtual/hsicctl/hsicctl0/modem_wait u:object_r:n8020_sysfs_modem_wait:s0

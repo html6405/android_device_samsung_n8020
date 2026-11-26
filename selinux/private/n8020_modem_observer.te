@@ -1,0 +1,14 @@
+type n8020_modem_observer, domain, coredomain;
+type n8020_modem_observer_exec, exec_type, file_type, system_file_type;
+init_daemon_domain(n8020_modem_observer)
+
+set_prop(n8020_modem_observer, n8020_modem_ready_prop)
+get_prop(init, n8020_modem_ready_prop)
+
+allow n8020_modem_observer { sysfs sysfs_net }:dir { getattr search };
+allow n8020_modem_observer sysfs:lnk_file { getattr read };
+allow n8020_modem_observer sysfs:file { getattr open read };
+allow n8020_modem_observer socket_device:dir search;
+allow n8020_modem_observer socket_device:sock_file getattr;
+# Query AF_UNIX listener status without opening a vendor QMUX session.
+allow n8020_modem_observer self:netlink_tcpdiag_socket { create bind read write nlmsg_read };

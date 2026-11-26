@@ -55,15 +55,14 @@ on init
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs1 /dev/block/modem/m9kefs1
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs2 /dev/block/modem/m9kefs2
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs3 /dev/block/modem/m9kefs3
-    symlink /dev/block/platform/dw_mmc/by-name/ /dev/block/modem/dump_path
+    # Receive modem EFS payloads in staging instead of the raw partitions.
+    symlink /tombstones/qcks/modem-dump /dev/block/modem/dump_path
     chown system radio /dev/block/modem/m9kefs1
     chmod 0775 /dev/block/modem/m9kefs1
     chown system radio /dev/block/modem/m9kefs2
     chmod 0775 /dev/block/modem/m9kefs2
     chown system radio /dev/block/modem/m9kefs3
     chmod 0775 /dev/block/modem/m9kefs3
-    chown system radio /dev/block/modem/dump_path
-    chmod 0775 /dev/block/modem/dump_path
 
 
 
@@ -204,15 +203,32 @@ service vendor.qmuxd /vendor/bin/qmuxd
     group radio log audio bluetooth gps log wakelock
     seclabel u:r:qmuxd:s0
 
-# serial keyboard daemon
-service vendor.sec_keyboard /vendor/bin/sec_keyboard /dev/ttySAC3
-	class core
-	group system
-	seclabel u:r:sec_keyboard:s0
+# Keyboard executables must run from a mount that supports SELinux transitions.
+service vendor.sec_keyboard /system_ext/bin/sec_keyboard /dev/ttySAC3
+    class core
+    group system
+    seclabel u:r:n8020_sec_keyboard:s0
 
+service vendor.keyboard_kill /system_ext/bin/sec_keyboard_kill.sh
+    class main
+    group system
+    oneshot
+    disabled
+    seclabel u:r:n8020_sec_keyboard:s0
 
+# Observe the transport independently from the legacy RIL process.
+service vendor.n8020_modem_observer /system_ext/bin/n8020-modem-observer
+    class main
+    user radio
+    group radio
+    seclabel u:r:n8020_modem_observer:s0
+    onrestart stop vendor.ril-daemon
 
-
-
-
-
+# Keep the vendor RIL service identity, credentials and SELinux entry type.
+service vendor.ril-daemon /vendor/bin/hw/n8020-rild-gate
+    override
+    disabled
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
