@@ -1,0 +1,15 @@
+# Executables and firmware installed on the N8020 vendor partition.
+typeattribute cpboot-daemon_exec vendor_file_type;
+typeattribute cpusets_exec vendor_file_type;
+typeattribute firmware_mfc vendor_file_type;
+typeattribute glgps_exec vendor_file_type;
+typeattribute hal_trust_default_exec vendor_file_type;
+typeattribute kickstart_exec vendor_file_type;
+typeattribute macloader_exec vendor_file_type;
+typeattribute param_exec vendor_file_type;
+typeattribute qmiproxy_exec vendor_file_type;
+typeattribute qmuxd_exec vendor_file_type;
+typeattribute radioreset_exec vendor_file_type;
+typeattribute sec_keyboard_exec vendor_file_type;
+typeattribute smdexe_exec vendor_file_type;
+typeattribute wifi_killer_enabler_exec vendor_file_type;

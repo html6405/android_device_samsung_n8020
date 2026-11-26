@@ -1,6 +1,3 @@
-type RIL-daemon, domain;
-type RIL-daemon_exec, exec_type, file_type;
-init_daemon_domain(RIL-daemon)
 
 allow rild self:netlink_socket { create bind read write };
 allow rild self:netlink_route_socket { write };
@@ -59,3 +56,10 @@ allow rild system_file:file execute_no_trans;
 allow rild gps_device:chr_file rw_file_perms;
 allow rild anr_data_file:dir search;
 allow rild anr_data_file:file { open read };
+
+# Bridge the legacy vendor radio to the HIDL version required by Android 16.
+type n8020_radio_compat, domain;
+type n8020_radio_compat_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(n8020_radio_compat)
+hal_server_domain(n8020_radio_compat, hal_telephony)
+hal_client_domain(n8020_radio_compat, hal_telephony)
