@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_issue_url" translatable="false">https://github.com/html6405/android_device_samsung_n8020/issues</string>
+</resources>
