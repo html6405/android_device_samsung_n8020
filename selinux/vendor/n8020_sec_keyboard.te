@@ -1,6 +1,5 @@
 type n8020_sec_keyboard_pid_file, file_type, data_file_type;
 
-allow n8020_sec_keyboard dock_device:chr_file rw_file_perms;
-allow n8020_sec_keyboard n8020_sec_keyboard_pid_file:dir rw_dir_perms;
-allow n8020_sec_keyboard n8020_sec_keyboard_pid_file:file create_file_perms;
+allow sec_keyboard n8020_sec_keyboard_pid_file:dir rw_dir_perms;
+allow sec_keyboard n8020_sec_keyboard_pid_file:file create_file_perms;
 allow vendor_init n8020_sec_keyboard_pid_file:dir { create search getattr setattr relabelto };

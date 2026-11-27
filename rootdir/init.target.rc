@@ -203,18 +203,10 @@ service vendor.qmuxd /vendor/bin/qmuxd
     group radio log audio bluetooth gps log wakelock
     seclabel u:r:qmuxd:s0
 
-# Keyboard executables must run from a mount that supports SELinux transitions.
-service vendor.sec_keyboard /system_ext/bin/sec_keyboard /dev/ttySAC3
+service vendor.sec_keyboard /vendor/bin/sec_keyboard /dev/ttySAC3
     class core
     group system
-    seclabel u:r:n8020_sec_keyboard:s0
-
-service vendor.keyboard_kill /system_ext/bin/sec_keyboard_kill.sh
-    class main
-    group system
-    oneshot
-    disabled
-    seclabel u:r:n8020_sec_keyboard:s0
+    seclabel u:r:sec_keyboard:s0
 
 # Observe the transport independently from the legacy RIL process.
 service vendor.n8020_modem_observer /system_ext/bin/n8020-modem-observer
