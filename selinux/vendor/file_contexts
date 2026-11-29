@@ -17,21 +17,19 @@
 /vendor/bin/tweaks.sh                                     u:object_r:tweaks_exec:s0
 
 # Block labeling
-/dev/block/mmcblk0(.*)                                           u:object_r:boot_block_device:s0
 /dev/block/mmcblk0p3                                             u:object_r:efs_block_device:s0
 /dev/block/mmcblk0p4                                             u:object_r:efs_boot_dev:s0
 /dev/block/mmcblk0p5                                             u:object_r:efs_boot_dev:s0
 /dev/block/mmcblk0p6                                             u:object_r:efs_boot_dev:s0
 /dev/block/mmcblk0p7                                             u:object_r:efs_block_device:s0
-/dev/block/mmcblk0p8                                             u:object_r:cache_block_device:s0
-/dev/block/mmcblk0p9                                             u:object_r:system_block_device:s0
+/dev/block/mmcblk0p8 u:object_r:boot_block_device:s0
+/dev/block/mmcblk0p9 u:object_r:recovery_block_device:s0
 /dev/block/mmcblk0p10                                            u:object_r:preload_block_device:s0
 /dev/block/mmcblk0p11                                            u:object_r:efs_block_device:s0
-/dev/block/mmcblk0p12                                            u:object_r:cache_block_device:s0
-/dev/block/mmcblk0p13                                            u:object_r:system_block_device:s0
-/dev/block/mmcblk0p15                                            u:object_r:misc_block_device:s0
-/dev/block/mmcblk0p16                                            u:object_r:userdata_block_device:s0
-/dev/block/mmcblk0p17                                            u:object_r:efs_block_device:s0
+/dev/block/mmcblk0p12 u:object_r:cache_block_device:s0
+/dev/block/mmcblk0p13 u:object_r:system_block_device:s0
+/dev/block/mmcblk0p15 u:object_r:misc_block_device:s0
+/dev/block/mmcblk0p16 u:object_r:userdata_block_device:s0
 # Camera
 
 # Bluetooth
@@ -119,6 +117,7 @@
 # USB
 
 
+/dev/block/mmcblk0p14 u:object_r:system_block_device:s0
 
 /vendor/bin/hw/n8020-rild-gate                             u:object_r:rild_exec:s0
 
