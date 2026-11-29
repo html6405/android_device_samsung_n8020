@@ -10,7 +10,16 @@ on post-fs-data
     mkdir /tombstones/qcks/modem-dump 0770 system radio
     restorecon_recursive --force /tombstones/qcks
 
-on property:sys.n8020.modem.transport_ready=true
+# TelephonyProvider stores APNs in device-encrypted storage. Expose only its
+# database and preference directories to the legacy vendor RIL.
+on property:sys.boot_completed=1
+    mkdir /data/vendor/n8020-apn 0750 radio radio
+    mkdir /data/vendor/n8020-apn/databases 0750 radio radio
+    mkdir /data/vendor/n8020-apn/shared_prefs 0750 radio radio
+    mount none /data/user_de/0/com.android.providers.telephony/databases /data/vendor/n8020-apn/databases bind wait
+    mount none /data/user_de/0/com.android.providers.telephony/shared_prefs /data/vendor/n8020-apn/shared_prefs bind wait
+
+on property:sys.boot_completed=1 && property:sys.n8020.modem.transport_ready=true
     start vendor.ril-daemon
 
 on property:sys.n8020.modem.transport_ready=false
