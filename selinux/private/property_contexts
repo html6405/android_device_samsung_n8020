@@ -1,0 +1,2 @@
+ro.csc.countryiso_code u:object_r:n8020_gnss_csc_prop:s0 exact string
+ro.csc.sales_code u:object_r:n8020_gnss_csc_prop:s0 exact string

@@ -8,3 +8,6 @@ allow hal_gnss_default socket_device:dir { add_name write };
 allow hal_gnss_default socket_device:sock_file { create setattr };
 allow hal_gnss_default qmuxd:unix_stream_socket connectto;
 allow hal_gnss_default socket_device:sock_file write;
+# The Qualcomm location stack reads radio state when it initializes QMI.
+get_prop(hal_gnss_default, radio_prop)
+get_prop(hal_gnss_default, n8020_gnss_csc_prop)
