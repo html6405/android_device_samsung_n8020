@@ -1,3 +1,5 @@
 
 genfscon sysfs /devices/virtual/hsicctl u:object_r:n8020_sysfs_hsicctl:s0
 genfscon sysfs /devices/virtual/hsicctl/hsicctl0/modem_wait u:object_r:n8020_sysfs_modem_wait:s0
+genfscon sysfs /devices/virtual/sec/tsp/dt2w_enable u:object_r:sysfs_dt2w:s0
+genfscon sysfs /devices/virtual/sec/tsp/dt2w_timeout u:object_r:sysfs_dt2w:s0
