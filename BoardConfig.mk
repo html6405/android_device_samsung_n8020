@@ -29,7 +29,7 @@ BOARD_PROVIDES_LIBRIL := true
 BOARD_MODEM_TYPE := mdm9x35
 
 # Kernel
-TARGET_KERNEL_CONFIG := lineageos_i925_defconfig
+TARGET_KERNEL_CONFIG := lineageos_n8020_defconfig
 
 # Filesystem
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
