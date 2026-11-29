@@ -1,0 +1,5 @@
+# QMUX sets the open timeout on the primary HSIC channel.
+type n8020_sysfs_hsicctl, fs_type, sysfs_type;
+type n8020_sysfs_modem_wait, fs_type, sysfs_type;
+allow qmuxd n8020_sysfs_hsicctl:dir search;
+allow qmuxd n8020_sysfs_modem_wait:file { getattr open write };
