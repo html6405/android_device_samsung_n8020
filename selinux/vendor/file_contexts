@@ -195,3 +195,5 @@
 /vendor/bin/hw/n8020-rild-gate                             u:object_r:rild_exec:s0
 
 /data/vendor/n8020-apn(/.*)? u:object_r:n8020_apn_mount_dir:s0
+
+/data/vendor/sec_keyboard(/.*)? u:object_r:n8020_sec_keyboard_pid_file:s0
