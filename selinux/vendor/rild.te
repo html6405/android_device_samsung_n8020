@@ -1,6 +1,3 @@
-type RIL-daemon, domain;
-type RIL-daemon_exec, exec_type, file_type;
-init_daemon_domain(RIL-daemon)
 
 allow rild self:netlink_socket { create bind read write };
 allow rild self:netlink_route_socket { write };

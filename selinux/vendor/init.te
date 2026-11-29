@@ -165,11 +165,9 @@ allowxperm init self:udp_socket ioctl 0x89f2;
 allowxperm init self:udp_socket ioctl 0x89f3;
 allowxperm init self:udp_socket ioctl 0x89f8;
 
-allow init RIL-daemon_exec:file execute_no_trans;
 allow init qmuxd_exec:file execute_no_trans;
 allow init radio_device:chr_file getattr;
 
-allow init RIL-daemon_exec:file execute_no_trans;
 allow init boot_block_device:blk_file relabelto;
 allow init qmuxd_exec:file execute_no_trans;
 allow init radio_device:chr_file getattr;
