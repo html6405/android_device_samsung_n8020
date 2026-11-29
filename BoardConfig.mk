@@ -54,3 +54,5 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/n8020/selinux/private
 
 # assert
 TARGET_OTA_ASSERT_DEVICE := m0,p4notelte,n8020,GT-N8020,SCH-I925,i925,p4noteltevzw
+# Physical N8020 partition numbering differs from the shared N80xx baseline.
+BOARD_SEPOLICY_M4DEFS += target_exynos4_partition_layout=n8020
