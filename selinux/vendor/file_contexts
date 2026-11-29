@@ -189,3 +189,5 @@
 
 /sys/devices/virtual/sec/sec_touchkey(/.*)?                   u:object_r:sysfs_sec_touchkey:s0
 /sys/devices/virtual/sec/led(/.*)?                            u:object_r:sysfs_sec_led:s0
+
+/dev/alarm                                                      u:object_r:n8020_alarm_device:s0
