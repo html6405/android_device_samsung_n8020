@@ -89,3 +89,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Wifi
 # PRODUCT_PROPERTY_OVERRIDES += \
 	wifi.supplicant_scan_interval=240
+
+# The Qualcomm CSD call route uses narrowband SCO at 8 kHz.
+PRODUCT_VENDOR_PROPERTIES += bluetooth.hfp.wbs.supported=false
