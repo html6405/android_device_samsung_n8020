@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_defaults {
+    name: "n8020_modem_gate_defaults",
+    srcs: ["main.c"],
+    shared_libs: ["liblog", "libcutils"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_binary {
+    name: "n8020-rild-gate",
+    vendor: true,
+    defaults: ["n8020_modem_gate_defaults"],
+    relative_install_path: "hw",
+    cflags: ["-DN8020_RILD_LAUNCHER"],
+}
+
+cc_binary {
+    name: "n8020-modem-observer",
+    system_ext_specific: true,
+    defaults: ["n8020_modem_gate_defaults"],
+}

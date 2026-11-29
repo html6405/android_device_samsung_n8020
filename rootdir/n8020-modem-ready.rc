@@ -1,0 +1,5 @@
+on property:sys.n8020.modem.transport_ready=true
+    start vendor.ril-daemon
+
+on property:sys.n8020.modem.transport_ready=false
+    stop vendor.ril-daemon

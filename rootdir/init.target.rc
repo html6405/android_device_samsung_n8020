@@ -210,9 +210,19 @@ service vendor.sec_keyboard /vendor/bin/sec_keyboard /dev/ttySAC3
 	group system
 	seclabel u:r:sec_keyboard:s0
 
+# Observe the transport independently from the legacy RIL process.
+service vendor.n8020_modem_observer /system_ext/bin/n8020-modem-observer
+    class main
+    user radio
+    group radio
+    seclabel u:r:n8020_modem_observer:s0
+    onrestart stop vendor.ril-daemon
 
-
-
-
-
-
+# Keep the vendor RIL service identity, credentials and SELinux entry type.
+service vendor.ril-daemon /vendor/bin/hw/n8020-rild-gate
+    override
+    disabled
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW

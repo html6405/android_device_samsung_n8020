@@ -1,2 +1,4 @@
+sys.n8020.modem.transport_ready u:object_r:n8020_modem_ready_prop:s0 exact bool
+sys.n8020.modem.transport_generation u:object_r:n8020_modem_ready_prop:s0 exact string
 ro.csc.countryiso_code u:object_r:n8020_gnss_csc_prop:s0 exact string
 ro.csc.sales_code u:object_r:n8020_gnss_csc_prop:s0 exact string
