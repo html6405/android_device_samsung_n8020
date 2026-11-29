@@ -8,7 +8,7 @@ allow init proc:file { open write };
 allow init sysfs:file { open read setattr write };
 allow init sysfs_batteryinfo:file setattr;
 allow init su_exec:file { execute getattr open read };
-allow init sysfs_lmkd:file setattr;
+allow init sysfs_lmkd:file create_file_perms;
 allow init self:capability sys_nice;
 allow init sysfs:lnk_file setattr;
 allow init audio_device:chr_file { ioctl write };
