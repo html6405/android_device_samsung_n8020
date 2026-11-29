@@ -104,7 +104,7 @@ allow init service_manager_vndservice:service_manager add;
 allow init sgdisk_exec:file getattr;
 allow init simpleperf_app_runner_exec:file getattr;
 allow init tcpdump_exec:file getattr;
-allow init tweaks_exec:file { execute execute_no_trans getattr open read };
+allow init cpusets_exec:file { execute execute_no_trans getattr open read };
 allow init video_device:chr_file { ioctl open read write };
 allow init vndbinder_device:chr_file { ioctl open read write };
 allow init vndservicemanager_exec:file execute_no_trans;
@@ -207,4 +207,4 @@ allow init privapp_data_file:dir relabelfrom;
 allow init seapp_contexts_file:file open;
 allow init system_app_data_file:dir relabelfrom;
 
-domain_auto_trans(init, rootfs, cpboot-daemon, macloader, tinyplay, tweaks)
+domain_auto_trans(init, rootfs, cpboot-daemon, macloader, tinyplay, cpusets)
