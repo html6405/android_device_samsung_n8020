@@ -59,3 +59,6 @@ allow rild system_file:file execute_no_trans;
 allow rild gps_device:chr_file rw_file_perms;
 allow rild anr_data_file:dir search;
 allow rild anr_data_file:file { open read };
+
+# Read the two Samsung CSC properties used by the modem blob.
+get_prop(rild, n8020_gnss_csc_prop)
