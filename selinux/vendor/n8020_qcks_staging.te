@@ -1,0 +1,15 @@
+# Follow the modem EFS links under /dev/block/modem.
+allow kickstart radio_device:dir search;
+allow kickstart radio_device:lnk_file { getattr read };
+allow kickstart block_device:lnk_file { getattr read };
+
+# Sahara staging on the dedicated tombstones partition.
+type n8020_qcks_staging_file, file_type, data_file_type;
+allow kickstart n8020_qcks_staging_file:dir rw_dir_perms;
+allow kickstart n8020_qcks_staging_file:file create_file_perms;
+
+# Traverse the mounted staging partition to reach the labeled qcks directory.
+allow kickstart tombstones_device_file:dir search;
+
+# Apply the device-node ownership for QCKS before it drops to the system UID.
+allow init efs_boot_dev:blk_file setattr;

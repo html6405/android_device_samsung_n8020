@@ -147,7 +147,7 @@
 # Tombstones
 /tombstones                                                      u:object_r:system_data_file:s0
 /tombstones(/.*)?                                                u:object_r:tombstone_data_file:s0
-/tombstones/qcks(/.*)?				                             u:object_r:radio_data_file:s0
+/tombstones/qcks(/.*)?				                             u:object_r:n8020_qcks_staging_file:s0
 
 # Sec-ril
 /efs/FactoryApp/keystr                                           u:object_r:efs_file:s0

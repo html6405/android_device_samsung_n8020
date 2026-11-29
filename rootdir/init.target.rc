@@ -55,15 +55,13 @@ on init
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs1 /dev/block/modem/m9kefs1
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs2 /dev/block/modem/m9kefs2
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs3 /dev/block/modem/m9kefs3
-    symlink /dev/block/platform/dw_mmc/by-name/ /dev/block/modem/dump_path
+    symlink /tombstones/qcks/modem-dump /dev/block/modem/dump_path
     chown system radio /dev/block/modem/m9kefs1
     chmod 0775 /dev/block/modem/m9kefs1
     chown system radio /dev/block/modem/m9kefs2
     chmod 0775 /dev/block/modem/m9kefs2
     chown system radio /dev/block/modem/m9kefs3
     chmod 0775 /dev/block/modem/m9kefs3
-    chown system radio /dev/block/modem/dump_path
-    chmod 0775 /dev/block/modem/dump_path
 
 
 
