@@ -48,8 +48,7 @@ on init
     mkdir /dev/pipes 0771 shell shell
 
 # MDM requirement
-    chmod 0775 /data/cp_log
-    chown system radio /data/cp_log
+    mkdir /data/cp_log 0775 system radio
 
     mkdir /dev/block/modem
     symlink /dev/block/platform/dw_mmc/by-name/m9kefs1 /dev/block/modem/m9kefs1

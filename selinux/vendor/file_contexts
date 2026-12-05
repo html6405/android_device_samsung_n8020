@@ -8,7 +8,6 @@
 /vendor/bin/efsks                                         u:object_r:kickstart_exec:s0
 /vendor/bin/ks                                            u:object_r:kickstart_exec:s0
 /vendor/bin/qcks                                          u:object_r:kickstart_exec:s0
-/vendor/bin/qcks.sh                                       u:object_r:kickstart_exec:s0
 /vendor/bin/smdexe                                        u:object_r:smdexe_exec:s0
 /vendor/bin/qmiproxy                                      u:object_r:qmiproxy_exec:s0
 /vendor/bin/hw/rild                                       u:object_r:rild_exec:s0
