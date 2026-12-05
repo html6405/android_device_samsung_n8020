@@ -1,5 +1,13 @@
 # GT-N8020 changelog
 
+## LineageOS 23.2 · 2026-12-05
+
+- Include the compact Ex4 splash, MediaCodec input-dequeue reply fix, ext4 repair retry, and ARM VFP hotplug fix.
+- Build `1796464948` passed TWRP installation over the existing LOS23.2 build, full Enforcing boot, Wi-Fi internet validation, and installed splash verification. The existing PARAM marker retained the previous active splash.
+- The modem reached Ready and reported baseband `N8020XXUDNJ1`. The test ran without SIM, so LTE registration, mobile data, calls, and SMS remain untested on this build.
+
+[ROM and SHA-256 checksum](https://github.com/html6405/android_device_samsung_n8020/releases/tag/lineage-23.2-20261205)
+
 ## LineageOS 23.2 · local test build 1795730125
 
 - Use the shared N80xx vendor service for the dock keyboard. The external keyboard was recognized under SELinux Enforcing and the user confirmed it worked.
