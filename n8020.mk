@@ -28,9 +28,8 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += n8020-rild-gate n8020-modem-observer
 
-# RIL
-# The legacy RIL blob resolves these libraries in the Vendor namespace.
-PRODUCT_PACKAGES += libnetutils.vendor libsqlite.vendor android.hardware.radio@1.4-service.legacy
+# This device advertises the single-slot legacy Radio 1.4 service.
+PRODUCT_PACKAGES += android.hardware.radio@1.4-service.legacy
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.call_ring.multiple=false \
