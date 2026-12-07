@@ -11,4 +11,4 @@ PRODUCT_COPY_FILES := $(filter-out %:vendor/lib/libsec-ril.so %:vendor/lib/libcu
 LOCAL_PATH := $(_n8020_vendor_compat_local_path)
 _n8020_vendor_compat_local_path :=
 
-PRODUCT_PACKAGES += n80xx_libsec_ril_compat smdk4412_libcutils_compat
+PRODUCT_PACKAGES += exynos_qcom_libsec_ril_compat smdk4412_libcutils_compat
